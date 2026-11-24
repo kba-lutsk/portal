@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Коледж Цифровий · ЛПКБА</title>
+<script>
+window.PORTAL_REMOTE = true;
+window.PORTAL_API = "https://script.google.com/macros/s/AKfycbw1dlMxBXGLHPjlAxfk0SJecb3byNluTmZ2mFcBvBc01XcHzzBH6RIyg-NnVLp62qa51A/exec";
+window.GOOGLE_CLIENT_ID = "1088704740845-2l2lbtktcksoinm17rejq3cutk0mvngk.apps.googleusercontent.com";
+(function () {
+  // Імітація google.script.run: кожен виклик — POST на doPost (text/plain — без попереднього CORS-запиту)
+  function runner(ok, fail) {
+    return new Proxy({}, { get(_, k) {
+      if (k === 'withSuccessHandler') return h => runner(h, fail);
+      if (k === 'withFailureHandler') return h => runner(ok, h);
+      if (k === 'withUserObject') return () => runner(ok, fail);
+      return (...a) => {
+        const body = k === 'api' ? { fn: a[0], token: a[1], args: a[2] || [] } : { fn: k, token: '', args: a };
+        fetch(window.PORTAL_API, { method: 'POST', body: JSON.stringify(body), redirect: 'follow', credentials: 'omit' })
+          .then(r => { if (!r.ok) throw new Error('сервер відповів ' + r.status); return r.json(); })
+          .then(j => { if (j && j.ok) ok && ok(j.r); else fail && fail(new Error((j && j.e) || 'Помилка сервера')); })
+          .catch(e => fail && fail(new Error('Немає зв\'язку з сервером порталу (' + e.message + '). Перевірте інтернет і спробуйте ще раз.')));
+      };
+    } });
+  }
+  const script = { run: runner(), host: { close() {}, setHeight() {}, setWidth() {} } };
+  window.google = window.google || {}; window.google.script = script;
+  window.__restoreGsr = () => { window.google = window.google || {}; if (!window.google.script) window.google.script = script; };
+})();
+</script>
+
+<style>body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(115deg,#dcefe6,#e2ecf7 48%,#ece5f6);min-height:100vh;display:grid;place-items:center;color:#222}
+.l{text-align:center}.s{width:34px;height:34px;border:3px solid #c9ccd3;border-top-color:#87342e;border-radius:50%;margin:0 auto 14px;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+.e{max-width:420px;background:#fff;border-radius:16px;padding:22px}button{margin-top:12px;padding:10px 18px;border-radius:10px;border:0;background:#87342e;color:#fff;font:inherit;cursor:pointer}</style>
+</head><body><div class="l" id="ld"><div class="s"></div>Коледж Цифровий — завантаження…</div>
+<script>
+(function () {
+  var K = 'kba-remote-app';
+  function show(html) {
+    html = html.replace('window.__PARAMS = {};', 'window.__PARAMS = Object.fromEntries(new URLSearchParams(location.search));');
+    var head = document.head.querySelector('script').outerHTML;   // імітація google.script.run — і в новому документі
+    html = html.replace(/<head>/i, '<head><title>Коледж Цифровий · ЛПКБА</title>' + head);
+    document.open(); document.write(html); document.close();
+  }
+  var c = null; try { c = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
+  google.script.run.withSuccessHandler(function (r) {
+    if (r.same && c) return show(c.html);
+    try { localStorage.setItem(K, JSON.stringify({ v: r.v, html: r.html })); } catch (e) {}
+    show(r.html);
+  }).withFailureHandler(function (e) {
+    if (c) return show(c.html);
+    document.getElementById('ld').innerHTML = '<div class="e"><b>Не вдалося відкрити портал</b><p>' + String(e.message).replace(/</g, '&lt;') + '</p><button onclick="location.reload()">Спробувати ще раз</button></div>';
+  }).remoteApp(c && c.v);
+})();
+</script></body></html>
