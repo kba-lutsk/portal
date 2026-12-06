@@ -42,12 +42,12 @@ body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;c
 @keyframes fl{to{transform:translate(40px,30px) scale(1.08)}}
 .l{position:relative;width:min(420px,calc(100vw - 32px));padding:38px 30px 26px;border-radius:28px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(40,30,60,.12);text-align:center;animation:in .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes in{from{opacity:0;transform:translateY(12px) scale(.98)}}
-.lo{position:relative;width:104px;height:104px;margin:0 auto 18px;display:grid;place-items:center}
-.lo:before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,var(--br2) 80%,var(--br) 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:r 1.1s linear infinite}
-.lo:after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid var(--track)}
-.lo.ok:before{animation:none;background:var(--br)}
+.lo{position:relative;width:96px;height:96px;margin:0 auto 14px;display:grid;place-items:center}
+
+
+
 @keyframes r{to{transform:rotate(1turn)}}
-.lg{width:62px;height:auto;filter:drop-shadow(0 6px 14px rgba(135,52,46,.22));animation:br 2.4s ease-in-out infinite}@keyframes br{50%{transform:scale(1.04)}}
+.lg{width:78px;height:auto;filter:drop-shadow(0 8px 18px rgba(135,52,46,.25));animation:br 2.4s ease-in-out infinite}@keyframes br{50%{transform:scale(1.05)}}.lo.ok .lg{animation:none}
 .g{font-size:13px;color:var(--mut);letter-spacing:.01em;margin-bottom:6px}
 .t{font-size:clamp(26px,5vw,32px);font-weight:760;letter-spacing:-.02em;line-height:1.1}
 .u{font-size:13px;color:var(--mut);margin:6px auto 0;max-width:300px;line-height:1.4}
